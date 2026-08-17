@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         Streaming Quality Lock (no auto-downgrade)
 // @namespace    prabhanshu
-// @version      1.0
+// @version      1.1
 // @description  Pins video playback to top quality on popular streaming sites by disabling ABR and stripping low-bitrate renditions from the manifest.
 // @match        *://*.hotstar.com/*
+// @match        *://hotstar.com/*
 // @match        *://*.jiohotstar.com/*
+// @match        *://jiohotstar.com/*
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
