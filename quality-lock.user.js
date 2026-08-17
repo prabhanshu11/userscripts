@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Streaming Quality Lock (no auto-downgrade)
 // @namespace    prabhanshu
-// @version      1.1
+// @version      1.2
 // @description  Pins video playback to top quality on popular streaming sites by disabling ABR and stripping low-bitrate renditions from the manifest.
 // @match        *://*.hotstar.com/*
 // @match        *://hotstar.com/*
@@ -42,9 +42,14 @@
       if (reps.length <= MIN_KEEP) return;
 
       const cutoff = reps[0].bw * KEEP_RATIO;
+      const table = [];
       reps.forEach((r, i) => {
-        if (i >= MIN_KEEP && r.bw < cutoff) { r.el.remove(); touched++; }
+        const drop = i >= MIN_KEEP && r.bw < cutoff;
+        const res = `${r.el.getAttribute('width') || '?'}x${r.el.getAttribute('height') || '?'}`;
+        table.push(`${drop ? 'DROP' : 'KEEP'} ${res} @ ${(r.bw / 1e6).toFixed(2)} Mbps`);
+        if (drop) { r.el.remove(); touched++; }
       });
+      log('DASH renditions:\n  ' + table.join('\n  '));
     });
 
     if (!touched) return null;
