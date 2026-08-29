@@ -50,8 +50,26 @@ userscript instead. It covers both layers quality-lock provides:
 install dialog, then on netflix.com open the Violentmonkey menu → Netflix Plus
 settings → enable *Only use best bitrate available*.
 
-**Verify**: play a video and press `Ctrl+Alt+Shift+D` — the debug overlay shows
-the playing resolution and bitrate.
+**Working config on Linux Firefox (verified 2026-08-29)**:
+
+- *Only use best bitrate available*: ON
+- *Always use HDR or Dolby Vision* and *Enable Dolby and HE-AAC 5.1 Audio*: **OFF**
+  — Linux browsers get Widevine L3 (no HDR) and Firefox can't decode DD+;
+  leaving these on yields **error E100** ("title not available to watch instantly").
+- Toggles apply only on the **next page load** — go back to Netflix Home,
+  `Ctrl+Shift+R`, reopen the title.
+- If the script shows **struck-through** in the Violentmonkey popup, it failed
+  to inject (Netflix CSP): set VM Settings → Advanced → Injection mode → Auto,
+  then hard-reload.
+
+**Verify**: Netflix's `Ctrl+Alt+Shift+D` debug overlay collides with Firefox
+shortcuts (worse with Dvorak). Instead, F12 console while playing:
+
+```js
+const v = document.querySelector('video'); `${v.videoWidth}x${v.videoHeight}`
+```
+
+`1920x1080` = Full HD (may climb for ~30s after playback starts).
 
 **Trust caveat**: Netflix Plus swaps Netflix's `cadmium-playercore.js` for a
 modified copy fetched from the author's CDN (cloudmoe.com) — third-party code
