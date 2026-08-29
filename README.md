@@ -29,6 +29,35 @@ Adjust the `@match` lines for the sites you use.
 `scripts/parse-console-export.py` digests a full F12 console export into a
 short diagnostic summary.
 
+## Netflix — use Netflix Plus instead
+
+quality-lock.user.js **cannot** work on Netflix: manifests travel over Netflix's
+encrypted MSL protocol (not plain `.mpd`/`.m3u8`), so there is nothing to
+intercept and rewrite. Additionally, Linux browsers are capped at 720p by
+default — unlocking Full HD requires injecting playback profiles into the
+player, not just pinning bitrate.
+
+Use the actively-maintained [Netflix Plus](https://greasyfork.org/en/scripts/478739-netflix-plus)
+userscript instead. It covers both layers quality-lock provides:
+
+1. **Profile injection** — unlocks 1080p (and higher where supported) on
+   browsers Netflix caps at 720p, by patching the player's codec/profile list.
+2. **Bitrate lock** — its *"Only use best bitrate available"* menu setting
+   keeps only the top stream, so the player can't downgrade (same
+   quality-or-buffering trade as quality-lock).
+
+**Install**: open the script URL in a browser with Violentmonkey, accept the
+install dialog, then on netflix.com open the Violentmonkey menu → Netflix Plus
+settings → enable *Only use best bitrate available*.
+
+**Verify**: play a video and press `Ctrl+Alt+Shift+D` — the debug overlay shows
+the playing resolution and bitrate.
+
+**Trust caveat**: Netflix Plus swaps Netflix's `cadmium-playercore.js` for a
+modified copy fetched from the author's CDN (cloudmoe.com) — third-party code
+running with your Netflix session. Accepted trade-off; it's the only maintained
+way to get Full HD on Linux browsers (noted 2026-08-29).
+
 ## License
 
 MIT
